@@ -35,8 +35,14 @@ h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(22
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 details{margin-top:10px;color:var(--ink2);font-size:14px} summary{cursor:pointer}
 table{border-collapse:collapse;margin-top:8px;font-size:14px} td,th{padding:4px 12px;border-bottom:1px solid var(--line);text-align:left}
-.note{font-family:"Source Serif 4",Georgia,serif;font-size:17px;color:var(--ink2);text-align:center;max-width:720px;margin:34px auto 60px}
-.note h3{font-family:"Patrick Hand",cursive;font-weight:400;font-size:30px;color:var(--ink);margin:0 0 6px}
+.tv{position:relative;max-width:860px;margin:38px auto 64px;padding:30px clamp(16px,3vw,40px);border-radius:26px;background:linear-gradient(135deg,#fff4e8,#fde8f1 45%,#ece9ff);border:2px dashed #c9b8f5;text-align:center;font-family:"Source Serif 4",Georgia,serif;font-size:17.5px;color:#2b2a33}
+.tv h3{font-family:"Patrick Hand",cursive;font-weight:400;font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 6px;color:#1b1a22;transform:rotate(-1.2deg)}
+.tv h3 span{background:linear-gradient(90deg,#eb6834,#d6457a,#6250d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tv p{margin:0 auto 10px;max-width:700px;text-align:left}
+.tvd{display:block;width:min(100%,560px);margin:8px auto 14px}
+.tvd .z{font:600 16px Inter,sans-serif;fill:#fff}.tvd .zs{font:400 13px Inter,sans-serif;fill:#fff;opacity:.9}.tvd .q{font:700 20px Inter,sans-serif;fill:#6b6a72}
+:root[data-theme="dark"] .tv{background:linear-gradient(135deg,#2a2018,#2a1a22 45%,#1f1c33);color:#e8e6ef;border-color:#5a4c8f}:root[data-theme="dark"] .tv h3{color:#f0efec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tv{background:linear-gradient(135deg,#2a2018,#2a1a22 45%,#1f1c33);color:#e8e6ef;border-color:#5a4c8f}:root:not([data-theme="light"]) .tv h3{color:#f0efec}}
 </style></head><body>
 <div class="wrap">
 <header>
@@ -47,7 +53,7 @@ table{border-collapse:collapse;margin-top:8px;font-size:14px} td,th{padding:4px 
 
 <section class="card" id="c0" style="--h:#d6457a">
   <div class="num">1</div>
-  <h2>How the class compares with a bell curve</h2>
+  <h2>🔔 How the class compares with a bell curve</h2>
   <p class="sub">Everyone's current course grade (bars). The dashed curve is a traditional bell curve with a C average (mean 75, SD 10), scaled to the same 216 students.</p>
   <div class="chart" id="ch0"></div>
   <div class="take" id="t0"></div>
@@ -56,7 +62,7 @@ table{border-collapse:collapse;margin-top:8px;font-size:14px} td,th{padding:4px 
 
 <section class="card" id="c1" style="--h:#2a78d6">
   <div class="num">2</div>
-  <h2>Turning work in on time</h2>
+  <h2>⏰ Turning work in on time</h2>
   <p class="sub">Current course grade, grouped by the share of assignments each student submitted on time this semester.</p>
   <div class="chart" id="ch1"></div>
   <div class="take" id="t1"></div>
@@ -66,7 +72,7 @@ table{border-collapse:collapse;margin-top:8px;font-size:14px} td,th{padding:4px 
 
 <section class="card" id="c2" style="--h:#eb6834">
   <div class="num">3</div>
-  <h2>Coming to class</h2>
+  <h2>🙋 Coming to class</h2>
   <p class="sub">Current course grade, grouped by how many of the 13 surprise in-class attendance checks each student was there for.</p>
   <div class="chart" id="ch2"></div>
   <div class="take" id="t2"></div>
@@ -75,8 +81,8 @@ table{border-collapse:collapse;margin-top:8px;font-size:14px} td,th{padding:4px 
 
 <section class="card" id="c3" style="--h:#6250d6">
   <div class="num">4</div>
-  <h2>Your Canvas activity all semester</h2>
-  <p class="sub">The class split into five equal groups by total Canvas activity this semester, from least to most active. Each bar is that group's average grade; darker dots mean more active.</p>
+  <h2>💻 Your Canvas activity all semester</h2>
+  <p class="sub">The class split into five equal groups by total Canvas activity this semester, from least to most active. Each bar is that group's average grade.</p>
   <div class="seg" role="group" aria-label="Measure"><button type="button" data-m="pa" aria-pressed="true">Participations</button><button type="button" data-m="pv" aria-pressed="false">Page views</button></div>
   <div class="chart" id="ch3"></div>
   <div class="take" id="t3"></div>
@@ -84,7 +90,21 @@ table{border-collapse:collapse;margin-top:8px;font-size:14px} td,th{padding:4px 
 </section>
 
 
-<div class="note"><h3>A brain-scientist's caution</h3>These are correlations, not causes. Students who come to class, check Canvas, and turn work in on time may also differ in other ways, such as sleep, work hours, or how much they study offline. Still, the habits that line up with higher grades are ones you can choose to practice.</div>
+<section class="tv">
+  <h3>But don't forget the <span>3rd variable problem</span>!!!!</h3>
+  <svg class="tvd" viewBox="0 0 640 250" aria-hidden="true">
+    <defs><marker id="tva" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6250d6"/></marker></defs>
+    <path d="M262 66 C200 90 170 120 150 160" stroke="#6250d6" stroke-width="4" fill="none" marker-end="url(#tva)" stroke-linecap="round"/>
+    <path d="M378 66 C440 90 470 120 490 160" stroke="#6250d6" stroke-width="4" fill="none" marker-end="url(#tva)" stroke-linecap="round"/>
+    <path d="M200 205 H440" stroke="#9a98a0" stroke-width="3.5" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+    <circle cx="320" cy="205" r="17" fill="#fff" stroke="#9a98a0" stroke-width="2.5"/><text x="320" y="212" text-anchor="middle" class="q">?</text>
+    <rect x="215" y="14" width="210" height="56" rx="28" fill="#6250d6"/><text x="320" y="38" text-anchor="middle" class="z">Z: a hidden 3rd variable</text><text x="320" y="58" text-anchor="middle" class="zs">motivation, sleep, work hours…</text>
+    <rect x="40" y="172" width="170" height="64" rx="20" fill="#eb6834"/><text x="125" y="200" text-anchor="middle" class="z">X: coming to class</text><text x="125" y="221" text-anchor="middle" class="zs">or checking Canvas</text>
+    <rect x="430" y="172" width="170" height="64" rx="20" fill="#2a78d6"/><text x="515" y="200" text-anchor="middle" class="z">Y: your grade</text><text x="515" y="221" text-anchor="middle" class="zs">the outcome</text>
+  </svg>
+  <p>The <b>third variable problem</b> occurs when an observed correlation between two variables (X and Y) is actually caused or influenced by an unmeasured third variable (Z), rather than X causing Y or Y causing X. It is a core reason why <b>correlation does not imply causation</b> in observational and correlational research.</p>
+  <p><b>For these charts:</b> coming to class and earning higher grades go together, but a third variable such as motivation, sleep, health, or hours at a job could drive both. To know whether attendance itself <i>causes</i> better grades, we would need an experiment that randomly assigns who attends.</p>
+</section>
 </div>
 <script>
 const D = {"s":[{"g":100,"o":3,"a":3,"c":0,"v":3},{"g":101,"o":2,"a":4,"c":0,"v":1},{"g":89,"o":1,"a":4,"c":0,"v":3},{"g":91,"o":2,"a":2,"c":3,"v":2},{"g":97,"o":3,"a":4,"c":2,"v":4},{"g":77,"o":1,"a":1,"c":0,"v":0},{"g":97,"o":3,"a":3,"c":4,"v":2},{"g":86,"o":3,"a":4,"c":1,"v":1},{"g":93,"o":2,"a":4,"c":3,"v":1},{"g":95,"o":3,"a":2,"c":2,"v":2},{"g":83,"o":0,"a":1,"c":0,"v":1},{"g":85,"o":1,"a":3,"c":0,"v":0},{"g":86,"o":0,"a":3,"c":4,"v":3},{"g":99,"o":2,"a":4,"c":3,"v":1},{"g":90,"o":3,"a":1,"c":2,"v":1},{"g":88,"o":0,"a":1,"c":0,"v":0},{"g":78,"o":2,"a":3,"c":3,"v":2},{"g":91,"o":3,"a":4,"c":4,"v":4},{"g":94,"o":3,"a":4,"c":4,"v":3},{"g":91,"o":1,"a":2,"c":3,"v":1},{"g":93,"o":1,"a":3,"c":2,"v":1},{"g":85,"o":3,"a":2,"c":4,"v":1},{"g":90,"o":3,"a":2,"c":2,"v":1},{"g":67,"o":0,"a":2,"c":0,"v":1},{"g":78,"o":3,"a":2,"c":3,"v":4},{"g":93,"o":2,"a":4,"c":1,"v":2},{"g":38,"o":1,"a":0,"c":1,"v":0},{"g":69,"o":1,"a":4,"c":4,"v":3},{"g":90,"o":3,"a":4,"c":0,"v":4},{"g":92,"o":2,"a":1,"c":4,"v":1},{"g":100,"o":3,"a":4,"c":4,"v":3},{"g":89,"o":3,"a":2,"c":1,"v":1},{"g":75,"o":2,"a":2,"c":1,"v":0},{"g":86,"o":3,"a":4,"c":3,"v":4},{"g":99,"o":1,"a":1,"c":4,"v":2},{"g":94,"o":3,"a":3,"c":3,"v":3},{"g":99,"o":3,"a":3,"c":4,"v":2},{"g":85,"o":2,"a":3,"c":2,"v":0},{"g":99,"o":2,"a":1,"c":2,"v":1},{"g":84,"o":3,"a":1,"c":3,"v":0},{"g":89,"o":3,"a":4,"c":1,"v":2},{"g":99,"o":3,"a":2,"c":4,"v":1},{"g":100,"o":2,"a":2,"c":1,"v":0},{"g":92,"o":2,"a":3,"c":0,"v":4},{"g":92,"o":3,"a":3,"c":4,"v":4},{"g":89,"o":3,"a":3,"c":4,"v":2},{"g":79,"o":0,"a":1,"c":0,"v":0},{"g":77,"o":2,"a":1,"c":3,"v":2},{"g":95,"o":2,"a":3,"c":2,"v":1},{"g":68,"o":1,"a":2,"c":0,"v":0},{"g":90,"o":3,"a":4,"c":4,"v":4},{"g":92,"o":3,"a":4,"c":1,"v":2},{"g":85,"o":0,"a":0,"c":0,"v":0},{"g":100,"o":3,"a":4,"c":2,"v":2},{"g":96,"o":3,"a":4,"c":3,"v":0},{"g":95,"o":2,"a":1,"c":2,"v":3},{"g":95,"o":3,"a":1,"c":2,"v":0},{"g":89,"o":2,"a":3,"c":0,"v":1},{"g":48,"o":2,"a":2,"c":3,"v":0},{"g":84,"o":3,"a":1,"c":1,"v":0},{"g":74,"o":1,"a":4,"c":2,"v":4},{"g":50,"o":0,"a":0,"c":1,"v":0},{"g":74,"o":1,"a":2,"c":1,"v":1},{"g":80,"o":0,"a":0,"c":0,"v":2},{"g":81,"o":1,"a":2,"c":2,"v":1},{"g":92,"o":2,"a":1,"c":0,"v":0},{"g":96,"o":2,"a":1,"c":2,"v":2},{"g":92,"o":3,"a":4,"c":0,"v":1},{"g":90,"o":1,"a":3,"c":0,"v":0},{"g":72,"o":2,"a":3,"c":2,"v":1},{"g":95,"o":3,"a":4,"c":4,"v":0},{"g":99,"o":2,"a":4,"c":2,"v":2},{"g":99,"o":3,"a":3,"c":3,"v":4},{"g":98,"o":3,"a":3,"c":3,"v":3},{"g":74,"o":3,"a":1,"c":0,"v":2},{"g":91,"o":3,"a":4,"c":1,"v":2},{"g":97,"o":2,"a":4,"c":3,"v":2},{"g":90,"o":3,"a":3,"c":2,"v":1},{"g":92,"o":2,"a":1,"c":2,"v":0},{"g":89,"o":1,"a":4,"c":0,"v":4},{"g":91,"o":3,"a":4,"c":0,"v":4},{"g":87,"o":2,"a":2,"c":4,"v":3},{"g":64,"o":0,"a":0,"c":0,"v":0},{"g":96,"o":2,"a":2,"c":3,"v":4},{"g":84,"o":3,"a":3,"c":3,"v":1},{"g":92,"o":3,"a":2,"c":4,"v":4},{"g":92,"o":3,"a":2,"c":4,"v":3},{"g":98,"o":2,"a":4,"c":1,"v":1},{"g":98,"o":3,"a":2,"c":4,"v":4},{"g":91,"o":2,"a":4,"c":2,"v":4},{"g":85,"o":3,"a":3,"c":2,"v":3},{"g":83,"o":1,"a":2,"c":0,"v":0},{"g":94,"o":2,"a":3,"c":3,"v":3},{"g":81,"o":1,"a":0,"c":1,"v":0},{"g":97,"o":3,"a":4,"c":4,"v":4},{"g":67,"o":1,"a":2,"c":0,"v":1},{"g":97,"o":3,"a":4,"c":4,"v":3},{"g":95,"o":2,"a":4,"c":2,"v":2},{"g":96,"o":3,"a":4,"c":3,"v":4},{"g":93,"o":0,"a":3,"c":1,"v":4},{"g":89,"o":2,"a":0,"c":0,"v":0},{"g":95,"o":3,"a":4,"c":2,"v":1},{"g":83,"o":2,"a":1,"c":2,"v":2},{"g":95,"o":2,"a":0,"c":0,"v":1},{"g":87,"o":1,"a":4,"c":3,"v":2},{"g":91,"o":1,"a":1,"c":1,"v":3},{"g":77,"o":1,"a":2,"c":2,"v":0},{"g":94,"o":3,"a":4,"c":1,"v":1},{"g":94,"o":3,"a":4,"c":3,"v":4},{"g":93,"o":1,"a":4,"c":1,"v":1},{"g":72,"o":3,"a":1,"c":4,"v":2},{"g":91,"o":3,"a":1,"c":1,"v":4},{"g":72,"o":3,"a":2,"c":0,"v":0},{"g":98,"o":3,"a":2,"c":2,"v":3},{"g":76,"o":1,"a":2,"c":3,"v":3},{"g":66,"o":1,"a":1,"c":4,"v":0},{"g":95,"o":3,"a":4,"c":4,"v":3},{"g":94,"o":3,"a":1,"c":0,"v":0},{"g":93,"o":3,"a":3,"c":4,"v":4},{"g":94,"o":3,"a":4,"c":4,"v":2},{"g":93,"o":2,"a":2,"c":3,"v":1},{"g":94,"o":3,"a":4,"c":0,"v":3},{"g":95,"o":3,"a":4,"c":3,"v":4},{"g":81,"o":0,"a":0,"c":0,"v":1},{"g":94,"o":3,"a":3,"c":3,"v":1},{"g":96,"o":3,"a":3,"c":2,"v":3},{"g":74,"o":3,"a":4,"c":1,"v":3},{"g":80,"o":1,"a":1,"c":2,"v":1},{"g":80,"o":1,"a":0,"c":0,"v":0},{"g":80,"o":1,"a":4,"c":1,"v":2},{"g":91,"o":2,"a":4,"c":0,"v":0},{"g":65,"o":2,"a":3,"c":1,"v":1},{"g":66,"o":1,"a":0,"c":1,"v":0},{"g":95,"o":1,"a":1,"c":1,"v":1},{"g":95,"o":3,"a":2,"c":2,"v":2},{"g":91,"o":3,"a":4,"c":4,"v":3},{"g":84,"o":2,"a":1,"c":1,"v":1},{"g":55,"o":1,"a":1,"c":2,"v":2},{"g":96,"o":3,"a":3,"c":3,"v":4},{"g":68,"o":1,"a":1,"c":0,"v":0},{"g":97,"o":3,"a":4,"c":2,"v":4},{"g":90,"o":1,"a":2,"c":4,"v":3},{"g":95,"o":3,"a":3,"c":3,"v":0},{"g":96,"o":3,"a":3,"c":3,"v":4},{"g":78,"o":1,"a":1,"c":4,"v":3},{"g":88,"o":2,"a":2,"c":0,"v":4},{"g":87,"o":3,"a":3,"c":3,"v":4},{"g":82,"o":3,"a":3,"c":2,"v":0},{"g":98,"o":3,"a":4,"c":4,"v":3},{"g":96,"o":3,"a":3,"c":2,"v":3},{"g":97,"o":3,"a":4,"c":2,"v":3},{"g":88,"o":1,"a":1,"c":1,"v":1},{"g":98,"o":3,"a":4,"c":3,"v":2},{"g":91,"o":3,"a":4,"c":1,"v":2},{"g":98,"o":2,"a":4,"c":1,"v":4},{"g":93,"o":3,"a":4,"c":1,"v":3},{"g":87,"o":2,"a":3,"c":1,"v":3},{"g":99,"o":3,"a":1,"c":1,"v":1},{"g":84,"o":3,"a":4,"c":2,"v":4},{"g":64,"o":1,"a":1,"c":2,"v":2},{"g":95,"o":3,"a":4,"c":3,"v":4},{"g":89,"o":2,"a":4,"c":4,"v":3},{"g":98,"o":3,"a":4,"c":2,"v":4},{"g":96,"o":3,"a":2,"c":3,"v":2},{"g":54,"o":1,"a":0,"c":0,"v":0},{"g":94,"o":2,"a":4,"c":1,"v":3},{"g":67,"o":0,"a":2,"c":0,"v":0},{"g":89,"o":3,"a":2,"c":1,"v":1},{"g":95,"o":3,"a":2,"c":4,"v":3},{"g":98,"o":3,"a":2,"c":2,"v":4},{"g":88,"o":2,"a":1,"c":0,"v":1},{"g":91,"o":1,"a":1,"c":0,"v":2},{"g":90,"o":2,"a":3,"c":1,"v":0},{"g":94,"o":3,"a":1,"c":4,"v":2},{"g":102,"o":3,"a":3,"c":2,"v":4},{"g":92,"o":3,"a":1,"c":1,"v":4},{"g":97,"o":3,"a":1,"c":1,"v":2},{"g":101,"o":3,"a":4,"c":3,"v":4},{"g":98,"o":3,"a":2,"c":3,"v":3},{"g":99,"o":3,"a":4,"c":4,"v":4},{"g":94,"o":3,"a":3,"c":2,"v":0},{"g":95,"o":3,"a":4,"c":3,"v":4},{"g":94,"o":1,"a":4,"c":1,"v":4},{"g":89,"o":2,"a":3,"c":1,"v":1},{"g":88,"o":3,"a":2,"c":4,"v":4},{"g":93,"o":1,"a":1,"c":1,"v":2},{"g":80,"o":0,"a":4,"c":2,"v":0},{"g":73,"o":2,"a":1,"c":0,"v":0},{"g":97,"o":3,"a":0,"c":4,"v":2},{"g":97,"o":2,"a":4,"c":2,"v":3},{"g":91,"o":3,"a":4,"c":3,"v":2},{"g":96,"o":3,"a":1,"c":1,"v":2},{"g":69,"o":2,"a":2,"c":3,"v":2},{"g":83,"o":3,"a":0,"c":4,"v":1},{"g":100,"o":1,"a":4,"c":0,"v":4},{"g":92,"o":3,"a":3,"c":0,"v":3},{"g":91,"o":0,"a":2,"c":0,"v":0},{"g":87,"o":3,"a":3,"c":4,"v":4},{"g":91,"o":1,"a":2,"c":3,"v":3},{"g":91,"o":3,"a":4,"c":4,"v":3},{"g":90,"o":2,"a":2,"c":2,"v":3},{"g":95,"o":1,"a":3,"c":2,"v":0},{"g":89,"o":2,"a":0,"c":1,"v":3},{"g":97,"o":1,"a":3,"c":2,"v":2},{"g":96,"o":3,"a":2,"c":4,"v":1},{"g":92,"o":3,"a":2,"c":3,"v":3},{"g":87,"o":2,"a":4,"c":3,"v":3},{"g":95,"o":2,"a":2,"c":1,"v":2},{"g":97,"o":3,"a":2,"c":4,"v":2},{"g":100,"o":3,"a":4,"c":3,"v":3},{"g":96,"o":3,"a":3,"c":3,"v":4},{"g":56,"o":2,"a":0,"c":4,"v":2},{"g":90,"o":2,"a":3,"c":1,"v":2},{"g":99,"o":3,"a":4,"c":3,"v":3},{"g":29,"o":0,"a":0,"c":0,"v":0},{"g":88,"o":3,"a":2,"c":4,"v":2}],"nchecks":13,"ranges":{"pa":[[3,31],[31,35],[35,40],[40,45],[45,65]],"pv":[[47,514],[520,709],[710,848],[849,1079],[1085,4465]]}}
@@ -96,10 +116,10 @@ function table(id, head, rows){ document.getElementById(id).innerHTML = `<table>
 function rand(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
 
 // strip plot: groups of grades with jittered dots and a mean bar
-function strip(id, groups, hue){
-  const n = groups.length, shade = i => `color-mix(in oklab, ${hue} ${Math.round(45 + 55 * i / Math.max(1, n - 1))}%, var(--card))`, dark = `color-mix(in oklab, ${hue} 70%, #000)`;
+function strip(id, groups, pal){
+  const n = groups.length, shade = i => pal[i], dark = `color-mix(in oklab, ${pal[n - 1]} 70%, #000)`, deep = i => `color-mix(in oklab, ${pal[i]} 72%, #000)`;
   const box = document.getElementById(id); box.innerHTML = '';
-  const W = 1000, H = 460, L = 56, R = 20, T = 30, B = 70;
+  const W = 1000, H = 470, L = 56, R = 20, T = 34, B = 78;
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' }, box);
   const y = g => T + (105 - g) / (105 - 25) * (H - T - B);
   for (let g = 30; g <= 100; g += 10){ el('line', { x1: L, x2: W - R, y1: y(g), y2: y(g), class: 'gr' }, svg); el('text', { x: L - 10, y: y(g) + 4, 'text-anchor': 'end' }, svg).textContent = g; }
@@ -107,14 +127,16 @@ function strip(id, groups, hue){
   const bw = (W - L - R) / groups.length, rnd = rand(11);
   groups.forEach((gr, i) => {
     const cx = L + bw * (i + .5), m = mean(gr.v), spread = Math.min(bw * .24, 110);
+    el('rect', { x: cx - bw / 2 + 6, y: T - 8, width: bw - 12, height: H - T - B + 16, rx: 18, fill: pal[i], opacity: .1 }, svg);
+    el('rect', { x: cx - 78, y: H - B + 12, width: 156, height: 28, rx: 14, fill: pal[i], opacity: .22 }, svg);
     gr.v.forEach(g => { const c = el('circle', { cx: cx + (rnd() * 2 - 1) * spread, cy: y(Math.max(25, g)), r: 6, class: 'dot', fill: shade(i) }, svg);});
     el('line', { x1: cx - spread - 12, x2: cx + spread + 12, y1: y(m), y2: y(m), stroke: 'var(--card)', 'stroke-width': 9, 'stroke-linecap': 'round' }, svg);
-    el('line', { x1: cx - spread - 12, x2: cx + spread + 12, y1: y(m), y2: y(m), stroke: dark, 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+    el('line', { x1: cx - spread - 12, x2: cx + spread + 12, y1: y(m), y2: y(m), stroke: deep(i), 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
     const tx = el('text', { x: cx + spread + 18, y: y(m) + 7, class: 'big' }, svg); tx.textContent = m.toFixed(0) + '%';
     el('text', { x: cx, y: H - B + 30, 'text-anchor': 'middle', class: 'lbl' }, svg).textContent = gr.name;
-    el('text', { x: cx, y: H - B + 50, 'text-anchor': 'middle' }, svg).textContent = gr.sub || `${gr.v.length} students`;
+    el('text', { x: cx, y: H - B + 58, 'text-anchor': 'middle' }, svg).textContent = gr.sub || `${gr.v.length} students`;
   });
-  el('line', { x1: L, x2: L + 26, y1: 12, y2: 12, stroke: dark, 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+  el('line', { x1: L, x2: L + 26, y1: 12, y2: 12, stroke: 'var(--ink2)', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
   el('text', { x: L + 34, y: 16 }, svg).textContent = 'Average grade for the group';
 }
 
@@ -154,7 +176,7 @@ const F = D.s;
 
 // 1. on time
 const bands = ['Under 50%', '50 to 84%', '85 to 94%', '95 to 100%'].map((name, i) => ({ name, v: F.filter(s => s.o === i).map(s => s.g) }));
-strip('ch1', bands, '#2a78d6');
+strip('ch1', bands, ['#f08bb0', '#c47ae0', '#7c80f0', '#2a78d6']);
 const b0 = mean(bands[0].v), b3 = mean(bands[3].v);
 document.getElementById('t1').innerHTML = `<span>📌</span><span>Students who turned in nearly everything on time are averaging <b>${b3.toFixed(0)}%</b>, compared with <b>${b0.toFixed(0)}%</b> for those who turned in less than half on time: a gap of about <b>${Math.round(b3 - b0)} points</b>.</span>`;
 table('tb1', ['On-time submissions', 'Students', 'Average grade'], bands.map(b => [b.name, b.v.length, mean(b.v).toFixed(1) + '%']));
@@ -163,7 +185,7 @@ table('tb1', ['On-time submissions', 'Students', 'Average grade'], bands.map(b =
 // 2. attendance
 const NC = D.nchecks;
 const ag = ['Never', '1 to 3 times', '4 to 6 times', '7 to 9 times', '10 or more'].map((name, i) => { const v = F.filter(s => s.a === i).map(s => s.g); return { name, v, sub: `${v.length} students` }; });
-strip('ch2', ag, '#eb6834');
+strip('ch2', ag, ['#ffc04d', '#ff9a40', '#f26a4f', '#e04a7c', '#b23a9e']);
 document.getElementById('t2').innerHTML = `<span>📌</span><span>Students who were there for 10 or more of the ${NC} checks are averaging <b>${mean(ag[4].v).toFixed(0)}%</b>. Students who never showed up for a check are averaging <b>${mean(ag[0].v).toFixed(0)}%</b>, a gap of about <b>${Math.round(mean(ag[4].v) - mean(ag[0].v))} points</b>.</span>`;
 table('tb2', ['Attendance checks present (of ' + NC + ')', 'Students', 'Average grade'], ag.map(b => [b.name, b.v.length, mean(b.v).toFixed(1) + '%']));
 
@@ -173,7 +195,7 @@ function scatter(m){
   const key = m === 'pv' ? 'v' : 'c', unit = m === 'pv' ? 'page views' : 'participations', rg = D.ranges[m];
   const names = ['Least active', '2nd fifth', 'Middle fifth', '4th fifth', 'Most active'];
   const q = names.map((name, i) => ({ name, v: F.filter(s => s[key] === i).map(s => s.g), sub: `${rg[i][0].toLocaleString()} to ${rg[i][1].toLocaleString()} ${unit}` }));
-  strip('ch3', q, '#6250d6');
+  strip('ch3', q, ['#5fd3b8', '#2bb3a0', '#2a9fd6', '#4a72e2', '#6250d6']);
   const g0 = mean(q[0].v), g4 = mean(q[4].v);
   document.getElementById('t3').innerHTML = `<span>📌</span><span>The least active fifth of the class is averaging <b>${g0.toFixed(0)}%</b>. The most active fifth is averaging <b>${g4.toFixed(0)}%</b>. The biggest jump is at the low end: the least active students lose the most.</span>`;
   table('tb3', ['Group', NAMES[m], 'Students', 'Average grade'], q.map((p, i) => [p.name, `${rg[i][0].toLocaleString()} to ${rg[i][1].toLocaleString()}`, p.v.length, mean(p.v).toFixed(1) + '%']));
