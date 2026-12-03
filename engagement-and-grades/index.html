@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engagement and Grades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fcfcfb;--card:#ffffff;--ink:#0b0b0b;--ink2:#52514e;--muted:#8a8984;--grid:#e8e7e3;--axis:#c9c8c3;--s1:#2a78d6;--s1soft:rgba(42,120,214,.42);--s2:#eb6834;--line:#e6e5e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141413;--card:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#8f8e86;--grid:#2c2c2a;--axis:#4a4a46;--s1:#3987e5;--s1soft:rgba(57,135,229,.5);--s2:#d95926;--line:#2c2c2a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141413;--card:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#8f8e86;--grid:#2c2c2a;--axis:#4a4a46;--s1:#3987e5;--s1soft:rgba(57,135,229,.5);--s2:#d95926;--line:#2c2c2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding:56px 0 18px;text-align:center;position:relative}
+header::before{content:"";position:absolute;inset:10px -10% auto;height:300px;z-index:-1;background:radial-gradient(closest-side at 22% 45%,rgba(42,120,214,.16),transparent),radial-gradient(closest-side at 50% 30%,rgba(232,123,164,.16),transparent),radial-gradient(closest-side at 78% 50%,rgba(235,104,52,.14),transparent),radial-gradient(closest-side at 62% 75%,rgba(98,80,214,.12),transparent)}
+h1 .hl{background:linear-gradient(90deg,#2a78d6,#6250d6,#e87ba4,#eb6834);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{font:600 12.5px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+h1{font-family:"Patrick Hand",cursive;font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;margin:14px 0 12px}
+.lede{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(17px,1.8vw,20px);color:var(--ink2);max-width:680px;margin:0 auto}
+section.card{--h:#2a78d6;position:relative;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--h) 7%,var(--card)) 0,var(--card) 180px);border:1px solid color-mix(in srgb,var(--h) 22%,var(--line));border-radius:22px;padding:30px clamp(16px,3vw,36px) 22px;margin:28px 0;box-shadow:0 22px 44px -30px color-mix(in srgb,var(--h) 60%,transparent)}
+section.card::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,var(--h),color-mix(in srgb,var(--h) 45%,var(--card)))}
+.num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--h);color:#fff;font-family:"Patrick Hand",cursive;font-size:24px;margin-bottom:6px;box-shadow:0 6px 14px -6px var(--h)}
+h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.15;margin:2px 0 6px}
+.sub{color:var(--ink2);margin:0 0 14px;max-width:760px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:Inter,sans-serif;fill:var(--ink2);font-size:13px}
+.chart .ax{stroke:var(--axis)} .chart .gr{stroke:var(--grid)}
+.chart .lbl{fill:var(--ink);font-weight:600;font-size:15px}
+.chart .big{fill:var(--ink);font-weight:600;font-size:20px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.dot{stroke:var(--card);stroke-width:1.5;opacity:.85;transition:opacity .15s}
+
+.take{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--h) 11%,var(--card));border-left:5px solid var(--h);border-radius:12px;padding:12px 14px;margin-top:12px;font-family:"Source Serif 4",Georgia,serif;font-size:17px}
+.take b{color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 0 10px;background:var(--bg)}
+.seg button{font:500 14px Inter,sans-serif;border:0;background:none;color:var(--ink2);padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+details{margin-top:10px;color:var(--ink2);font-size:14px} summary{cursor:pointer}
+table{border-collapse:collapse;margin-top:8px;font-size:14px} td,th{padding:4px 12px;border-bottom:1px solid var(--line);text-align:left}
+.note{font-family:"Source Serif 4",Georgia,serif;font-size:17px;color:var(--ink2);text-align:center;max-width:720px;margin:34px auto 60px}
+.note h3{font-family:"Patrick Hand",cursive;font-weight:400;font-size:30px;color:var(--ink);margin:0 0 6px}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div class="kicker">PSB 2000 · Introduction to Neuroscience · Fall 2026</div>
+  <h1>Does engagement show up in <span class="hl">your grade?</span></h1>
+  <p class="lede">Each dot is one student in this class (anonymous, grades rounded). Here is how grades line up with turning work in on time, coming to class, and using Canvas.</p>
+</header>
+
+<section class="card" id="c0" style="--h:#d6457a">
+  <div class="num">1</div>
+  <h2>How the class compares with a bell curve</h2>
+  <p class="sub">Everyone's current course grade (bars). The dashed curve is a traditional bell curve with a C average (mean 75, SD 10), scaled to the same 216 students.</p>
+  <div class="chart" id="ch0"></div>
+  <div class="take" id="t0"></div>
+  <details><summary>Show as a table</summary><div id="tb0"></div></details>
+</section>
+
+<section class="card" id="c1" style="--h:#2a78d6">
+  <div class="num">2</div>
+  <h2>Turning work in on time</h2>
+  <p class="sub">Current course grade, grouped by the share of assignments each student submitted on time this semester.</p>
+  <div class="chart" id="ch1"></div>
+  <div class="take" id="t1"></div>
+  <details><summary>Show as a table</summary><div id="tb1"></div></details>
+</section>
+
+
+<section class="card" id="c2" style="--h:#eb6834">
+  <div class="num">3</div>
+  <h2>Coming to class</h2>
+  <p class="sub">Current course grade, grouped by how many of the 13 surprise in-class attendance checks each student was there for.</p>
+  <div class="chart" id="ch2"></div>
+  <div class="take" id="t2"></div>
+  <details><summary>Show as a table</summary><div id="tb2"></div></details>
+</section>
+
+<section class="card" id="c3" style="--h:#6250d6">
+  <div class="num">4</div>
+  <h2>Your Canvas activity all semester</h2>
+  <p class="sub">The class split into five equal groups by total Canvas activity this semester, from least to most active. Each bar is that group's average grade; darker dots mean more active.</p>
+  <div class="seg" role="group" aria-label="Measure"><button type="button" data-m="pa" aria-pressed="true">Participations</button><button type="button" data-m="pv" aria-pressed="false">Page views</button></div>
+  <div class="chart" id="ch3"></div>
+  <div class="take" id="t3"></div>
+  <details><summary>Show as a table</summary><div id="tb3"></div></details>
+</section>
+
+
+<div class="note"><h3>A brain-scientist's caution</h3>These are correlations, not causes. Students who come to class, check Canvas, and turn work in on time may also differ in other ways, such as sleep, work hours, or how much they study offline. Still, the habits that line up with higher grades are ones you can choose to practice.</div>
+</div>
+<script>
+const D = {"s":[{"g":100,"o":3,"a":3,"c":0,"v":3},{"g":101,"o":2,"a":4,"c":0,"v":1},{"g":89,"o":1,"a":4,"c":0,"v":3},{"g":91,"o":2,"a":2,"c":3,"v":2},{"g":97,"o":3,"a":4,"c":2,"v":4},{"g":77,"o":1,"a":1,"c":0,"v":0},{"g":97,"o":3,"a":3,"c":4,"v":2},{"g":86,"o":3,"a":4,"c":1,"v":1},{"g":93,"o":2,"a":4,"c":3,"v":1},{"g":95,"o":3,"a":2,"c":2,"v":2},{"g":83,"o":0,"a":1,"c":0,"v":1},{"g":85,"o":1,"a":3,"c":0,"v":0},{"g":86,"o":0,"a":3,"c":4,"v":3},{"g":99,"o":2,"a":4,"c":3,"v":1},{"g":90,"o":3,"a":1,"c":2,"v":1},{"g":88,"o":0,"a":1,"c":0,"v":0},{"g":78,"o":2,"a":3,"c":3,"v":2},{"g":91,"o":3,"a":4,"c":4,"v":4},{"g":94,"o":3,"a":4,"c":4,"v":3},{"g":91,"o":1,"a":2,"c":3,"v":1},{"g":93,"o":1,"a":3,"c":2,"v":1},{"g":85,"o":3,"a":2,"c":4,"v":1},{"g":90,"o":3,"a":2,"c":2,"v":1},{"g":67,"o":0,"a":2,"c":0,"v":1},{"g":78,"o":3,"a":2,"c":3,"v":4},{"g":93,"o":2,"a":4,"c":1,"v":2},{"g":38,"o":1,"a":0,"c":1,"v":0},{"g":69,"o":1,"a":4,"c":4,"v":3},{"g":90,"o":3,"a":4,"c":0,"v":4},{"g":92,"o":2,"a":1,"c":4,"v":1},{"g":100,"o":3,"a":4,"c":4,"v":3},{"g":89,"o":3,"a":2,"c":1,"v":1},{"g":75,"o":2,"a":2,"c":1,"v":0},{"g":86,"o":3,"a":4,"c":3,"v":4},{"g":99,"o":1,"a":1,"c":4,"v":2},{"g":94,"o":3,"a":3,"c":3,"v":3},{"g":99,"o":3,"a":3,"c":4,"v":2},{"g":85,"o":2,"a":3,"c":2,"v":0},{"g":99,"o":2,"a":1,"c":2,"v":1},{"g":84,"o":3,"a":1,"c":3,"v":0},{"g":89,"o":3,"a":4,"c":1,"v":2},{"g":99,"o":3,"a":2,"c":4,"v":1},{"g":100,"o":2,"a":2,"c":1,"v":0},{"g":92,"o":2,"a":3,"c":0,"v":4},{"g":92,"o":3,"a":3,"c":4,"v":4},{"g":89,"o":3,"a":3,"c":4,"v":2},{"g":79,"o":0,"a":1,"c":0,"v":0},{"g":77,"o":2,"a":1,"c":3,"v":2},{"g":95,"o":2,"a":3,"c":2,"v":1},{"g":68,"o":1,"a":2,"c":0,"v":0},{"g":90,"o":3,"a":4,"c":4,"v":4},{"g":92,"o":3,"a":4,"c":1,"v":2},{"g":85,"o":0,"a":0,"c":0,"v":0},{"g":100,"o":3,"a":4,"c":2,"v":2},{"g":96,"o":3,"a":4,"c":3,"v":0},{"g":95,"o":2,"a":1,"c":2,"v":3},{"g":95,"o":3,"a":1,"c":2,"v":0},{"g":89,"o":2,"a":3,"c":0,"v":1},{"g":48,"o":2,"a":2,"c":3,"v":0},{"g":84,"o":3,"a":1,"c":1,"v":0},{"g":74,"o":1,"a":4,"c":2,"v":4},{"g":50,"o":0,"a":0,"c":1,"v":0},{"g":74,"o":1,"a":2,"c":1,"v":1},{"g":80,"o":0,"a":0,"c":0,"v":2},{"g":81,"o":1,"a":2,"c":2,"v":1},{"g":92,"o":2,"a":1,"c":0,"v":0},{"g":96,"o":2,"a":1,"c":2,"v":2},{"g":92,"o":3,"a":4,"c":0,"v":1},{"g":90,"o":1,"a":3,"c":0,"v":0},{"g":72,"o":2,"a":3,"c":2,"v":1},{"g":95,"o":3,"a":4,"c":4,"v":0},{"g":99,"o":2,"a":4,"c":2,"v":2},{"g":99,"o":3,"a":3,"c":3,"v":4},{"g":98,"o":3,"a":3,"c":3,"v":3},{"g":74,"o":3,"a":1,"c":0,"v":2},{"g":91,"o":3,"a":4,"c":1,"v":2},{"g":97,"o":2,"a":4,"c":3,"v":2},{"g":90,"o":3,"a":3,"c":2,"v":1},{"g":92,"o":2,"a":1,"c":2,"v":0},{"g":89,"o":1,"a":4,"c":0,"v":4},{"g":91,"o":3,"a":4,"c":0,"v":4},{"g":87,"o":2,"a":2,"c":4,"v":3},{"g":64,"o":0,"a":0,"c":0,"v":0},{"g":96,"o":2,"a":2,"c":3,"v":4},{"g":84,"o":3,"a":3,"c":3,"v":1},{"g":92,"o":3,"a":2,"c":4,"v":4},{"g":92,"o":3,"a":2,"c":4,"v":3},{"g":98,"o":2,"a":4,"c":1,"v":1},{"g":98,"o":3,"a":2,"c":4,"v":4},{"g":91,"o":2,"a":4,"c":2,"v":4},{"g":85,"o":3,"a":3,"c":2,"v":3},{"g":83,"o":1,"a":2,"c":0,"v":0},{"g":94,"o":2,"a":3,"c":3,"v":3},{"g":81,"o":1,"a":0,"c":1,"v":0},{"g":97,"o":3,"a":4,"c":4,"v":4},{"g":67,"o":1,"a":2,"c":0,"v":1},{"g":97,"o":3,"a":4,"c":4,"v":3},{"g":95,"o":2,"a":4,"c":2,"v":2},{"g":96,"o":3,"a":4,"c":3,"v":4},{"g":93,"o":0,"a":3,"c":1,"v":4},{"g":89,"o":2,"a":0,"c":0,"v":0},{"g":95,"o":3,"a":4,"c":2,"v":1},{"g":83,"o":2,"a":1,"c":2,"v":2},{"g":95,"o":2,"a":0,"c":0,"v":1},{"g":87,"o":1,"a":4,"c":3,"v":2},{"g":91,"o":1,"a":1,"c":1,"v":3},{"g":77,"o":1,"a":2,"c":2,"v":0},{"g":94,"o":3,"a":4,"c":1,"v":1},{"g":94,"o":3,"a":4,"c":3,"v":4},{"g":93,"o":1,"a":4,"c":1,"v":1},{"g":72,"o":3,"a":1,"c":4,"v":2},{"g":91,"o":3,"a":1,"c":1,"v":4},{"g":72,"o":3,"a":2,"c":0,"v":0},{"g":98,"o":3,"a":2,"c":2,"v":3},{"g":76,"o":1,"a":2,"c":3,"v":3},{"g":66,"o":1,"a":1,"c":4,"v":0},{"g":95,"o":3,"a":4,"c":4,"v":3},{"g":94,"o":3,"a":1,"c":0,"v":0},{"g":93,"o":3,"a":3,"c":4,"v":4},{"g":94,"o":3,"a":4,"c":4,"v":2},{"g":93,"o":2,"a":2,"c":3,"v":1},{"g":94,"o":3,"a":4,"c":0,"v":3},{"g":95,"o":3,"a":4,"c":3,"v":4},{"g":81,"o":0,"a":0,"c":0,"v":1},{"g":94,"o":3,"a":3,"c":3,"v":1},{"g":96,"o":3,"a":3,"c":2,"v":3},{"g":74,"o":3,"a":4,"c":1,"v":3},{"g":80,"o":1,"a":1,"c":2,"v":1},{"g":80,"o":1,"a":0,"c":0,"v":0},{"g":80,"o":1,"a":4,"c":1,"v":2},{"g":91,"o":2,"a":4,"c":0,"v":0},{"g":65,"o":2,"a":3,"c":1,"v":1},{"g":66,"o":1,"a":0,"c":1,"v":0},{"g":95,"o":1,"a":1,"c":1,"v":1},{"g":95,"o":3,"a":2,"c":2,"v":2},{"g":91,"o":3,"a":4,"c":4,"v":3},{"g":84,"o":2,"a":1,"c":1,"v":1},{"g":55,"o":1,"a":1,"c":2,"v":2},{"g":96,"o":3,"a":3,"c":3,"v":4},{"g":68,"o":1,"a":1,"c":0,"v":0},{"g":97,"o":3,"a":4,"c":2,"v":4},{"g":90,"o":1,"a":2,"c":4,"v":3},{"g":95,"o":3,"a":3,"c":3,"v":0},{"g":96,"o":3,"a":3,"c":3,"v":4},{"g":78,"o":1,"a":1,"c":4,"v":3},{"g":88,"o":2,"a":2,"c":0,"v":4},{"g":87,"o":3,"a":3,"c":3,"v":4},{"g":82,"o":3,"a":3,"c":2,"v":0},{"g":98,"o":3,"a":4,"c":4,"v":3},{"g":96,"o":3,"a":3,"c":2,"v":3},{"g":97,"o":3,"a":4,"c":2,"v":3},{"g":88,"o":1,"a":1,"c":1,"v":1},{"g":98,"o":3,"a":4,"c":3,"v":2},{"g":91,"o":3,"a":4,"c":1,"v":2},{"g":98,"o":2,"a":4,"c":1,"v":4},{"g":93,"o":3,"a":4,"c":1,"v":3},{"g":87,"o":2,"a":3,"c":1,"v":3},{"g":99,"o":3,"a":1,"c":1,"v":1},{"g":84,"o":3,"a":4,"c":2,"v":4},{"g":64,"o":1,"a":1,"c":2,"v":2},{"g":95,"o":3,"a":4,"c":3,"v":4},{"g":89,"o":2,"a":4,"c":4,"v":3},{"g":98,"o":3,"a":4,"c":2,"v":4},{"g":96,"o":3,"a":2,"c":3,"v":2},{"g":54,"o":1,"a":0,"c":0,"v":0},{"g":94,"o":2,"a":4,"c":1,"v":3},{"g":67,"o":0,"a":2,"c":0,"v":0},{"g":89,"o":3,"a":2,"c":1,"v":1},{"g":95,"o":3,"a":2,"c":4,"v":3},{"g":98,"o":3,"a":2,"c":2,"v":4},{"g":88,"o":2,"a":1,"c":0,"v":1},{"g":91,"o":1,"a":1,"c":0,"v":2},{"g":90,"o":2,"a":3,"c":1,"v":0},{"g":94,"o":3,"a":1,"c":4,"v":2},{"g":102,"o":3,"a":3,"c":2,"v":4},{"g":92,"o":3,"a":1,"c":1,"v":4},{"g":97,"o":3,"a":1,"c":1,"v":2},{"g":101,"o":3,"a":4,"c":3,"v":4},{"g":98,"o":3,"a":2,"c":3,"v":3},{"g":99,"o":3,"a":4,"c":4,"v":4},{"g":94,"o":3,"a":3,"c":2,"v":0},{"g":95,"o":3,"a":4,"c":3,"v":4},{"g":94,"o":1,"a":4,"c":1,"v":4},{"g":89,"o":2,"a":3,"c":1,"v":1},{"g":88,"o":3,"a":2,"c":4,"v":4},{"g":93,"o":1,"a":1,"c":1,"v":2},{"g":80,"o":0,"a":4,"c":2,"v":0},{"g":73,"o":2,"a":1,"c":0,"v":0},{"g":97,"o":3,"a":0,"c":4,"v":2},{"g":97,"o":2,"a":4,"c":2,"v":3},{"g":91,"o":3,"a":4,"c":3,"v":2},{"g":96,"o":3,"a":1,"c":1,"v":2},{"g":69,"o":2,"a":2,"c":3,"v":2},{"g":83,"o":3,"a":0,"c":4,"v":1},{"g":100,"o":1,"a":4,"c":0,"v":4},{"g":92,"o":3,"a":3,"c":0,"v":3},{"g":91,"o":0,"a":2,"c":0,"v":0},{"g":87,"o":3,"a":3,"c":4,"v":4},{"g":91,"o":1,"a":2,"c":3,"v":3},{"g":91,"o":3,"a":4,"c":4,"v":3},{"g":90,"o":2,"a":2,"c":2,"v":3},{"g":95,"o":1,"a":3,"c":2,"v":0},{"g":89,"o":2,"a":0,"c":1,"v":3},{"g":97,"o":1,"a":3,"c":2,"v":2},{"g":96,"o":3,"a":2,"c":4,"v":1},{"g":92,"o":3,"a":2,"c":3,"v":3},{"g":87,"o":2,"a":4,"c":3,"v":3},{"g":95,"o":2,"a":2,"c":1,"v":2},{"g":97,"o":3,"a":2,"c":4,"v":2},{"g":100,"o":3,"a":4,"c":3,"v":3},{"g":96,"o":3,"a":3,"c":3,"v":4},{"g":56,"o":2,"a":0,"c":4,"v":2},{"g":90,"o":2,"a":3,"c":1,"v":2},{"g":99,"o":3,"a":4,"c":3,"v":3},{"g":29,"o":0,"a":0,"c":0,"v":0},{"g":88,"o":3,"a":2,"c":4,"v":2}],"nchecks":13,"ranges":{"pa":[[3,31],[31,35],[35,40],[40,45],[45,65]],"pv":[[47,514],[520,709],[710,848],[849,1079],[1085,4465]]}}
+;
+const NS = 'http://www.w3.org/2000/svg';
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+function table(id, head, rows){ document.getElementById(id).innerHTML = `<table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`; }
+function rand(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+
+// strip plot: groups of grades with jittered dots and a mean bar
+function strip(id, groups, hue){
+  const n = groups.length, shade = i => `color-mix(in oklab, ${hue} ${Math.round(45 + 55 * i / Math.max(1, n - 1))}%, var(--card))`, dark = `color-mix(in oklab, ${hue} 70%, #000)`;
+  const box = document.getElementById(id); box.innerHTML = '';
+  const W = 1000, H = 460, L = 56, R = 20, T = 30, B = 70;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' }, box);
+  const y = g => T + (105 - g) / (105 - 25) * (H - T - B);
+  for (let g = 30; g <= 100; g += 10){ el('line', { x1: L, x2: W - R, y1: y(g), y2: y(g), class: 'gr' }, svg); el('text', { x: L - 10, y: y(g) + 4, 'text-anchor': 'end' }, svg).textContent = g; }
+  el('text', { x: 14, y: T + (H - T - B) / 2, transform: `rotate(-90 14 ${T + (H - T - B) / 2})`, 'text-anchor': 'middle' }, svg).textContent = 'Course grade (%)';
+  const bw = (W - L - R) / groups.length, rnd = rand(11);
+  groups.forEach((gr, i) => {
+    const cx = L + bw * (i + .5), m = mean(gr.v), spread = Math.min(bw * .24, 110);
+    gr.v.forEach(g => { const c = el('circle', { cx: cx + (rnd() * 2 - 1) * spread, cy: y(Math.max(25, g)), r: 6, class: 'dot', fill: shade(i) }, svg);});
+    el('line', { x1: cx - spread - 12, x2: cx + spread + 12, y1: y(m), y2: y(m), stroke: 'var(--card)', 'stroke-width': 9, 'stroke-linecap': 'round' }, svg);
+    el('line', { x1: cx - spread - 12, x2: cx + spread + 12, y1: y(m), y2: y(m), stroke: dark, 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+    const tx = el('text', { x: cx + spread + 18, y: y(m) + 7, class: 'big' }, svg); tx.textContent = m.toFixed(0) + '%';
+    el('text', { x: cx, y: H - B + 30, 'text-anchor': 'middle', class: 'lbl' }, svg).textContent = gr.name;
+    el('text', { x: cx, y: H - B + 50, 'text-anchor': 'middle' }, svg).textContent = gr.sub || `${gr.v.length} students`;
+  });
+  el('line', { x1: L, x2: L + 26, y1: 12, y2: 12, stroke: dark, 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+  el('text', { x: L + 34, y: 16 }, svg).textContent = 'Average grade for the group';
+}
+
+const F = D.s;
+// 0. bell curve
+(function(){
+  const box = document.getElementById('ch0'), G = F.map(s => s.g), N = G.length, W = 1000, H = 440, L = 56, R = 20, T = 34, B = 64;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' }, box);
+  const x0 = 24, x1 = 106, bw = 2, x = v => L + (v - x0) / (x1 - x0) * (W - L - R);
+  const bins = []; for (let v = x0; v < x1; v += bw) bins.push({ lo: v, hi: v + bw, n: G.filter(g => g >= v && g < v + bw).length });
+  const pdf = (v, m, sd) => Math.exp(-((v - m) ** 2) / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI));
+  const ymax = Math.max(...bins.map(b => b.n)) * 1.15, y = c => T + (1 - c / ymax) * (H - T - B);
+  const bands = [['F', 24, 60, '#e34948'], ['D', 60, 70, '#eb6834'], ['C', 70, 80, '#eda100'], ['B', 80, 90, '#1baf7a'], ['A', 90, 106, '#2a78d6']];
+  bands.forEach(([lt, lo, hi, c]) => { el('rect', { x: x(lo), y: T, width: x(hi) - x(lo), height: H - T - B, fill: c, opacity: .07 }, svg);
+    el('text', { x: (x(lo) + x(hi)) / 2, y: T - 10, 'text-anchor': 'middle', class: 'lbl', style: `fill:${c}` }, svg).textContent = lt; });
+  for (let c = 0; c <= ymax; c += 10){ el('line', { x1: L, x2: W - R, y1: y(c), y2: y(c), class: c ? 'gr' : 'ax' }, svg); el('text', { x: L - 10, y: y(c) + 4, 'text-anchor': 'end' }, svg).textContent = c; }
+  for (let v = 30; v <= 100; v += 10) el('text', { x: x(v), y: H - B + 22, 'text-anchor': 'middle' }, svg).textContent = v;
+  el('text', { x: (L + W - R) / 2, y: H - 14, 'text-anchor': 'middle', class: 'lbl' }, svg).textContent = 'Course grade (%)';
+  el('text', { x: 14, y: T + (H - T - B) / 2, transform: `rotate(-90 14 ${T + (H - T - B) / 2})`, 'text-anchor': 'middle' }, svg).textContent = 'Number of students';
+  const colorOf = v => (bands.find(b => v >= b[1] && v < b[2]) || bands[4])[3];
+  bins.forEach(b => { if (!b.n) return; const r = el('rect', { x: x(b.lo) + 1, y: y(b.n), width: x(b.hi) - x(b.lo) - 2, height: y(0) - y(b.n), rx: 3, fill: colorOf(b.lo), opacity: .85 }, svg);
+  });
+  const curve = (m, sd) => { let d = ''; for (let v = x0; v <= x1; v += .5) d += `${d ? 'L' : 'M'}${x(v).toFixed(1)} ${y(N * bw * pdf(v, m, sd)).toFixed(1)}`; return d; };
+  el('path', { d: curve(75, 10), fill: 'none', stroke: 'var(--ink2)', 'stroke-width': 3, 'stroke-dasharray': '8 7', 'stroke-linecap': 'round' }, svg);
+  const m = mean(G), sd = Math.sqrt(mean(G.map(g => (g - m) ** 2)));
+  [[75, 'Class average on a bell curve: 75%', 'var(--ink2)', true], [m, `Your class average: ${m.toFixed(0)}%`, '#d6457a', false]].forEach(([v, t, c, dash]) => {
+    el('line', { x1: x(v), x2: x(v), y1: T + 26, y2: H - B, stroke: c, 'stroke-width': 2.5, 'stroke-dasharray': dash ? '3 5' : '' }, svg);
+    el('text', { x: x(v) + (dash ? -8 : 8), y: T + 20, 'text-anchor': dash ? 'end' : 'start', class: 'lbl', style: `fill:${c === '#d6457a' ? 'var(--ink)' : 'var(--ink2)'}` }, svg).textContent = t; });
+  const pct = (lo, hi) => G.filter(g => g >= lo && g < hi).length / N * 100;
+  const cdf = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+  const exp = (lo, hi) => (cdf((hi - 75) / 10) - cdf((lo - 75) / 10)) * 100;
+  const rows = bands.slice().reverse().map(([lt, lo, hi]) => [lt, `${lo === 24 ? 0 : lo}–${hi === 106 ? 100 : hi}%`, pct(lo === 24 ? -1 : lo, hi === 106 ? 999 : hi).toFixed(0) + '%', exp(lo === 24 ? -99 : lo, hi === 106 ? 999 : hi).toFixed(0) + '%']);
+  table('tb0', ['Letter', 'Range', 'This class', 'Traditional bell curve'], rows);
+  const ab = pct(80, 999), abExp = exp(80, 999);
+  document.getElementById('t0').innerHTML = `<span>📌</span><span>The class is doing much better than a bell curve. The class average is <b>${m.toFixed(0)}%</b>, not 75%, and <b>${ab.toFixed(0)}%</b> of you have an A or B right now. A traditional bell curve would give an A or B to only about <b>${abExp.toFixed(0)}%</b>.</span>`;
+})();
+
+// 1. on time
+const bands = ['Under 50%', '50 to 84%', '85 to 94%', '95 to 100%'].map((name, i) => ({ name, v: F.filter(s => s.o === i).map(s => s.g) }));
+strip('ch1', bands, '#2a78d6');
+const b0 = mean(bands[0].v), b3 = mean(bands[3].v);
+document.getElementById('t1').innerHTML = `<span>📌</span><span>Students who turned in nearly everything on time are averaging <b>${b3.toFixed(0)}%</b>, compared with <b>${b0.toFixed(0)}%</b> for those who turned in less than half on time: a gap of about <b>${Math.round(b3 - b0)} points</b>.</span>`;
+table('tb1', ['On-time submissions', 'Students', 'Average grade'], bands.map(b => [b.name, b.v.length, mean(b.v).toFixed(1) + '%']));
+
+
+// 2. attendance
+const NC = D.nchecks;
+const ag = ['Never', '1 to 3 times', '4 to 6 times', '7 to 9 times', '10 or more'].map((name, i) => { const v = F.filter(s => s.a === i).map(s => s.g); return { name, v, sub: `${v.length} students` }; });
+strip('ch2', ag, '#eb6834');
+document.getElementById('t2').innerHTML = `<span>📌</span><span>Students who were there for 10 or more of the ${NC} checks are averaging <b>${mean(ag[4].v).toFixed(0)}%</b>. Students who never showed up for a check are averaging <b>${mean(ag[0].v).toFixed(0)}%</b>, a gap of about <b>${Math.round(mean(ag[4].v) - mean(ag[0].v))} points</b>.</span>`;
+table('tb2', ['Attendance checks present (of ' + NC + ')', 'Students', 'Average grade'], ag.map(b => [b.name, b.v.length, mean(b.v).toFixed(1) + '%']));
+
+// 3. spring scatter with quintile line
+const NAMES = { pa: 'Canvas participations', pv: 'Canvas page views' };
+function scatter(m){
+  const key = m === 'pv' ? 'v' : 'c', unit = m === 'pv' ? 'page views' : 'participations', rg = D.ranges[m];
+  const names = ['Least active', '2nd fifth', 'Middle fifth', '4th fifth', 'Most active'];
+  const q = names.map((name, i) => ({ name, v: F.filter(s => s[key] === i).map(s => s.g), sub: `${rg[i][0].toLocaleString()} to ${rg[i][1].toLocaleString()} ${unit}` }));
+  strip('ch3', q, '#6250d6');
+  const g0 = mean(q[0].v), g4 = mean(q[4].v);
+  document.getElementById('t3').innerHTML = `<span>📌</span><span>The least active fifth of the class is averaging <b>${g0.toFixed(0)}%</b>. The most active fifth is averaging <b>${g4.toFixed(0)}%</b>. The biggest jump is at the low end: the least active students lose the most.</span>`;
+  table('tb3', ['Group', NAMES[m], 'Students', 'Average grade'], q.map((p, i) => [p.name, `${rg[i][0].toLocaleString()} to ${rg[i][1].toLocaleString()}`, p.v.length, mean(p.v).toFixed(1) + '%']));
+}
+document.querySelectorAll('#c3 .seg button').forEach(b => b.onclick = () => { document.querySelectorAll('#c3 .seg button').forEach(o => o.setAttribute('aria-pressed', o === b)); scatter(b.dataset.m); });
+scatter('pa');
+
+</script></body></html>
